@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --prussian: #001f33;
+  --off-white: #fffaec;
+  --cerise: #ce465e;
+  --xanthous: #ffc860;
+  --celtic-blue: #3c71b7;
+  --ultra-violet: #5b4a99;
+  --tomato: #f05b43;
+  --carrot: #f6932c;
+  --savoy: #595ea9;
+  --forest: #296634;
+  --amaranth: #eb9bbb;
+  --coral-pink: #ef8f83;
+  --cornsilk: #fdf4d0;
+  --antique-white: #ffe8d3;
+  --light-cyan: #d1ecea;
+  --light-blue: #9acbcf;
+  --thistle: #cec8e4;
+  --nyanza: #e2eec9;
+  --background: var(--off-white);
+  --foreground: var(--prussian);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-prussian: var(--prussian);
+  --color-off-white: var(--off-white);
+  --color-cerise: var(--cerise);
+  --color-xanthous: var(--xanthous);
+  --color-celtic: var(--celtic-blue);
+  --color-ultra: var(--ultra-violet);
+  --color-tomato: var(--tomato);
+  --color-carrot: var(--carrot);
+  --color-savoy: var(--savoy);
+  --color-forest: var(--forest);
+  --color-amaranth: var(--amaranth);
+  --color-coral-pink: var(--coral-pink);
+  --color-cornsilk: var(--cornsilk);
+  --color-antique: var(--antique-white);
+  --color-cyan-soft: var(--light-cyan);
+  --color-blue-soft: var(--light-blue);
+  --color-thistle: var(--thistle);
+  --color-nyanza: var(--nyanza);
+  --font-sans: var(--font-montserrat);
+  --font-serif: var(--font-dm-serif);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-dm-serif), "DM Serif Text", Georgia, serif;
+}
+
+.font-sans {
+  font-family: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--xanthous) 70%, white);
+  color: var(--prussian);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes teardrop-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes cta-lady-float {
+  0%,
+  100% {
+    transform: scale(1.06) translateY(0);
+  }
+  50% {
+    transform: scale(1.1) translateY(-10px);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+.animate-rise {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+.teardrop-float {
+  animation: teardrop-float 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.teardrop-float-soft {
+  animation: teardrop-float 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.35s);
+  will-change: transform;
+}
+
+.cta-lady-img {
+  animation: cta-lady-float 7s ease-in-out infinite;
+  will-change: transform;
+  transform-origin: center 30%;
+}
+
+.reveal-delay-1 {
+  animation-delay: 0.1s;
+}
+.reveal-delay-2 {
+  animation-delay: 0.2s;
+}
+.reveal-delay-3 {
+  animation-delay: 0.35s;
+}
+
+/* Brand guidebook image frame: inward notches at top/bottom center */
+.glow-frame {
+  border-radius: 1.25rem;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 10 C0 4 4 0 10 0 H38 C42 0 46 10 50 10 C54 10 58 0 62 0 H90 C96 0 100 4 100 10 V130 C100 136 96 140 90 140 H62 C58 140 54 130 50 130 C46 130 42 140 38 140 H10 C4 140 0 136 0 130 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 10 C0 4 4 0 10 0 H38 C42 0 46 10 50 10 C54 10 58 0 62 0 H90 C96 0 100 4 100 10 V130 C100 136 96 140 90 140 H62 C58 140 54 130 50 130 C46 130 42 140 38 140 H10 C4 140 0 136 0 130 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.curve-panel {
+  border-radius: 0 40% 40% 0 / 0 50% 50% 0;
+}
+
+/* Brand Vision left arch — guidebook organic curve */
+.brand-vision-arch {
+  border-radius: 0 55% 55% 0 / 0 100% 100% 0;
+}
+
+/* Product teardrop — pointed top, rounded base (design guide) */
+.teardrop {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M50 2 C22 40 6 58 6 78 C6 102 26 122 50 122 C74 122 94 102 94 78 C94 58 78 40 50 2 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M50 2 C22 40 6 58 6 78 C6 102 26 122 50 122 C74 122 94 102 94 78 C94 58 78 40 50 2 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+@keyframes product-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-panel-enter {
+  animation: product-panel-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-rise,
+  .animate-float,
+  .teardrop-float,
+  .teardrop-float-soft,
+  .cta-lady-img,
+  .product-panel-enter {
+    animation: none !important;
+  }
 }

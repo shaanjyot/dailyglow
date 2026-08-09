@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "headroom": {
+      "command": "/Users/ZantrikTechnologies/.local/bin/headroom",
+      "args": [
+        "mcp",
+        "serve"
+      ]
+    }
+  }
+}

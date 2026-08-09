@@ -1,0 +1,25 @@
+---
+description: Headroom token compression for Cursor
+alwaysApply: false
+---
+
+# Headroom (Cursor)
+
+Headroom compresses bulky tool output to cut token usage.
+
+## MCP tools
+This project registers the Headroom MCP server (`headroom`). Available tools include compress / retrieve / stats when the proxy is running.
+
+## Start proxy
+```bash
+headroom proxy
+```
+
+## Optional: route Cursor models through Headroom
+```bash
+headroom wrap cursor
+```
+Then in Cursor: Settings > Models > OpenAI API Key > Advanced > Override Base URL to the printed proxy URL (default `http://127.0.0.1:8787/v1`).
+
+## Pairing
+Works well with Ponytail (output-side lean code) + Graphify (structured codebase context).
